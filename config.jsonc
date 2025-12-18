@@ -1,0 +1,108 @@
+
+
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "source": "kali",
+        "type": "auto",
+        "padding": {
+            "top": 2,
+            "right": 6
+        }
+    },
+    "display": {
+        "separator": " ",
+        "color": "magenta"
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "format": "\u001b[1;35m╔══════════════════════════════════════════════════╗\u001b[0m"
+        },
+        {
+            "type": "datetime",
+            "key": "\u001b[1;35m║ \u001b[1;36mSYSTEM TIME \u001b[0m",
+            "format": "{1}-{3}-{11} {14}:{17}:{20}",
+            "outputColor": "36"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1;35m╠══╦═══════════════════════════════════════════════╝\u001b[0m"
+        },
+        {
+            "type": "os",
+            "key": "\u001b[1;35m║ \u001b[1;34m◈ \u001b[1;36mNODE  \u001b[0m"
+        },
+        {
+            "type": "kernel",
+            "key": "\u001b[1;35m║ \u001b[1;34m◈ \u001b[1;36mCORE  \u001b[0m"
+        },
+        {
+            "type": "uptime",
+            "key": "\u001b[1;35m║ \u001b[1;34m◈ \u001b[1;36mUP    \u001b[0m"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1;35m╠══╩╦══════════════════════════════════════════════╗\u001b[0m"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[1;35m║ \u001b[1;32m▣ \u001b[1;32mLOAD  \u001b[0m",
+            "text": "CPU=$(top -bn1 | awk '/Cpu\\(s\\)/{print int($2+$4)}'); BAR=$(printf '▉%.0s' $(seq 1 $((CPU/10)))); echo -e \"\u001b[1;92m$CPU% \u001b[90m${BAR}▒▒▒▒▒▒▒▒▒▒\" | cut -c1-25"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[1;35m║ \u001b[1;32m▣ \u001b[1;32mDISK  \u001b[0m",
+            "text": "USED=$(df -h / | awk 'NR==2 {print $5}' | sed 's/%//'); BAR=$(printf '▉%.0s' $(seq 1 $((USED/10)))); echo -e \"\u001b[1;92m$USED% \u001b[90m${BAR}▒▒▒▒▒▒▒▒▒▒\" | cut -c1-25"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1;35m╠══╦╩══════════════════════════════════════════════╝\u001b[0m"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[1;35m║ \u001b[1;34m󱘲 \u001b[1;34mDOCKER\u001b[0m",
+            "text": "RUN=$(docker ps -q 2>/dev/null | wc -l); if [ $RUN -gt 0 ]; then echo -e \"\u001b[1;34m$RUN CONTAINERS ACTIVE\"; else echo \"OFFLINE\"; fi"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[1;35m║ \u001b[1;34m󱘲 \u001b[1;34mK8S   \u001b[0m",
+            "text": "kubectl get nodes &>/dev/null && echo \"\u001b[1;34mCLUSTER ONLINE\" || echo \"OFFLINE\""
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1;35m╠══╩╦══════════════════════════════════════════════╗\u001b[0m"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[1;35m║ \u001b[1;33m⚡ \u001b[1;33mNET   \u001b[0m",
+            "text": "awk '/eth0|wlan0|enp/ {printf \"\u001b[1;33mTX: \u001b[0m%.1fMB \u001b[1;33mRX: \u001b[0m%.1fMB\", $10/1024/1024, $2/1024/1024; exit}' /proc/net/dev"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[1;35m║ \u001b[1;33m⚡ \u001b[1;33mSRVC  \u001b[0m",
+            "text": "S=\"\"; systemctl is-active --quiet ssh && S=\"SSH \"; systemctl is-active --quiet docker && S=\"$S DOCKER \"; systemctl is-active --quiet postgresql && S=\"$S PGSQL \"; echo \"$S\""
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1;35m╠══╦╩══════════════════════════════════════════════╝\u001b[0m"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[1;35m║ \u001b[1;31m󰒃 \u001b[1;31mSTATUS\u001b[0m",
+            "text": "echo -e \"\u001b[5;91mCRITICAL :: LAB PHASE-3 ACTIVE\u001b[0m\""
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1;35m╚══╩═══════════════════════════════════════════════\u001b[0m"
+        },
+        "break",
+        {
+            "type": "colors",
+            "symbol": "rect",
+            "block": {
+                "range": [1, 6]
+            }
+        }
+    ]
+}
